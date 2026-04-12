@@ -1,7 +1,6 @@
 #include <unistd.h>
 #include <limits.h>
 #include <stdio.h>
-#include "ft_printf.c"
 #include "ft_printf.h"
 
 // you should use "ft_putchar" and "ft_putstr" functions from

@@ -45,17 +45,12 @@ int	ft_printf(const char *str, ...)
 		return (-1);
 	va_start(va, str);
 	len = 0;
-	ret = 0;
 	while (*str)
 	{
 		if (*str == '%' && *(str + 1))
 		{
-			ret = ft_format(va, *(str + 1));
-			if (ret == -1)
-				len += ft_putchar('%') + ft_putchar(*(str + 1));
-			else
-				len += ret;
-			str++;
+			ret = ft_format(va, *++str);
+			len += (ret == -1) ? ft_putchar('%') + ft_putchar(*str) : ret;
 		}
 		else
 			len += ft_putchar(*str);

@@ -23,7 +23,9 @@ int	ft_hex(unsigned long n, int is_upper)
 	else
 		base = "0123456789abcdef";
 	if (n >= 16)
+	{
 		count += ft_hex(n / 16, is_upper);
+	}
 	count += ft_putchar(base[n % 16]);
 	return (count);
 }

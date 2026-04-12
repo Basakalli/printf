@@ -13,7 +13,7 @@
 #include <unistd.h>
 
 int	ft_putchar(char c)
-{;
+{
 	return (write(1, &c, 1));
 }
 
@@ -26,7 +26,8 @@ int	ft_putstr(char *s)
 		return (write(1, "(null)", 6));
 	while (s[i])
 	{
-		write(1, &s[i], 1);
+		if (ft_putchar(s[i]) == -1)
+			return (-1);
 		i++;
 	}
 	return (i);
